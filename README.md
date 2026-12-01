@@ -2,7 +2,7 @@
 Projet fil rouge du module d'ingénierie logicielle.
 Application Python permettant de gérer un catalogue de livres.
 ## Auteurs
-- Prénom Nom
+- MSW
 ## Exécution
 python -m bibliotheque.main
 ## Fonctionnalités
