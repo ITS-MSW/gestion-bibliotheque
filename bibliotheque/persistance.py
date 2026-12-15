@@ -1,11 +1,10 @@
 import json
-from pathlib import Path
 
 from bibliotheque.catalogue import Bibliotheque
 from bibliotheque.livre import Livre
 
 
-def sauvegarder(bibliotheque, chemin):
+def sauvegarder_json(bibliotheque, chemin):
     """Enregistre le catalogue de la bibliothèque au format JSON."""
     donnees = [
         {
@@ -16,19 +15,21 @@ def sauvegarder(bibliotheque, chemin):
         }
         for livre in bibliotheque.livres
     ]
-    Path(chemin).write_text(
-        json.dumps(donnees, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    with open(chemin, "w", encoding="utf-8") as fichier:
+        json.dump(donnees, fichier, ensure_ascii=False, indent=2)
 
 
-def charger(chemin):
+def charger_json(chemin):
     """Charge une bibliothèque depuis un fichier JSON."""
-    contenu = Path(chemin).read_text(encoding="utf-8")
-    donnees = json.loads(contenu)
+    with open(chemin, encoding="utf-8") as fichier:
+        donnees = json.load(fichier)
     bibliotheque = Bibliotheque()
     for entree in donnees:
         livre = Livre(entree["isbn"], entree["titre"], entree["auteur"])
         livre.disponible = entree.get("disponible", True)
         bibliotheque.ajouter(livre)
     return bibliotheque
+
+
+sauvegarder = sauvegarder_json
+charger = charger_json
